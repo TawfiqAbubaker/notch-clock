@@ -3,6 +3,8 @@ import IOKit.ps
 
 /// Width of the black area on each side of the notch.
 let wingWidth: CGFloat = 56
+/// Opacity of the whole strip, text included (0 to 1).
+let stripOpacity: CGFloat = 0.65
 
 func batteryText() -> String {
     let info = IOPSCopyPowerSourcesInfo().takeRetainedValue()
@@ -80,6 +82,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         panel.isOpaque = false
         panel.backgroundColor = .clear
         panel.hasShadow = false
+        panel.alphaValue = stripOpacity
         panel.hidesOnDeactivate = false
         panel.level = NSWindow.Level(rawValue: NSWindow.Level.statusBar.rawValue + 1)
         panel.collectionBehavior = [.canJoinAllSpaces, .stationary, .fullScreenAuxiliary, .ignoresCycle]
@@ -117,7 +120,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             self.hoverTimer = nil
             self.panel.ignoresMouseEvents = false
             self.view.updateTrackingAreas()
-            self.fade(to: 1)
+            self.fade(to: stripOpacity)
         }
         RunLoop.main.add(t, forMode: .common)
         hoverTimer = t
